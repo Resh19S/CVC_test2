@@ -1,0 +1,23 @@
+{
+  "applicant_profile": {
+    "application_id": "APP-2025-001",
+    "applicant": {
+      "first_name": "Rajesh",
+      "last_name": "Koli",
+      "birth_place": "Thane",
+      "family_occupation": "Fishing",
+      "father_name": "Ramesh Koli",
+      "mother_tongue": "Marathi"
+    },
+    "documents": [
+      {"doc_id": "1", "summary": "Birth certificate from Thane district"},
+      {"doc_id": "2", "summary": "School leaving certificate showing Koli caste"}
+    ]
+  },
+  "validation_report": {
+    "application_id": "APP-2025-001", 
+    "checks": [],
+    "overall_status": "passed"
+  },
+  "claimed_subcast": "ST_KOLI_MAHADEV"
+}

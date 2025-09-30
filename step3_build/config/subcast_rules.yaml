@@ -1,0 +1,265 @@
+# Subcast rule configuration
+default:
+  approval_threshold: 70.0
+  review_threshold: 50.0
+  chromadb_similarity_weight: 0.4
+  elasticsearch_exact_weight: 0.4  
+  document_priority_weight: 0.2
+  enable_legal_precedent_checks: true
+
+subcasts:
+  ST_KOLI_MAHADEV:
+    name: "Koli Mahadev (Scheduled Tribe)"
+    state: "Maharashtra"
+    category: "ST"
+    notification_reference: "Govt Resolution dated 15-Aug-1960"
+    
+    critical_documents:  # TOP 3
+      parent_tribal_certificate:
+        weight: 3.0
+        priority: "TOP_3"
+        required: true
+        description: "Father or mother must have valid ST certificate for Koli Mahadev"
+        chromadb_text: "Parent tribal certificate Koli Mahadev scheduled tribe father mother lineage ancestry"
+        
+      birth_certificate_subcast:
+        weight: 2.5
+        priority: "TOP_3" 
+        required: true
+        description: "Birth certificate must specifically mention Koli Mahadev, not just Koli"
+        chromadb_text: "Birth certificate Koli Mahadev tribal area designated district Maharashtra"
+        
+      school_record_consistency:
+        weight: 2.0
+        priority: "TOP_3"
+        required: true
+        description: "School leaving certificate should show Mahadev Koli consistently"
+        chromadb_text: "School leaving certificate Mahadev Koli caste entry consistent family records"
+
+    supporting_documents:  # BOTTOM 3
+      community_acceptance:
+        weight: 1.0
+        priority: "BOTTOM_3"
+        required: false
+        description: "Community elder recommendations from tribal council"
+        chromadb_text: "Community acceptance letter tribal council elder recommendation integration"
+        
+      traditional_occupation:
+        weight: 0.8
+        priority: "BOTTOM_3"
+        required: false
+        description: "Family engaged in traditional Koli occupations"
+        traditional_occupations: ["Fishing", "Agriculture", "Salt farming", "Traditional crafts"]
+        chromadb_text: "Traditional occupation fishing agriculture salt farming crafts Koli community"
+        
+      language_proficiency:
+        weight: 0.5
+        priority: "BOTTOM_3"
+        required: false
+        description: "Proficiency in Marathi or Koli dialect"
+        tribal_languages: ["Marathi", "Koli", "Agri"]
+        chromadb_text: "Language proficiency Marathi Koli dialect tribal communication mother tongue"
+
+    geographical_areas:
+      - "Thane"
+      - "Raigad" 
+      - "Mumbai Suburban"
+      - "Palghar"
+
+    exclusion_criteria:
+      - rule: "koli_without_mahadev"
+        description: "If any family record shows 'Koli' without 'Mahadev'"
+        action: "manual_review"
+        weight_penalty: -1.0
+        
+      - rule: "sibling_certificate_invalidated"
+        description: "If sibling's certificate was invalidated by committee"
+        action: "negative_evidence"
+        weight_penalty: -0.5
+
+    legal_precedents:
+      - case: "Kumari Madhuri Patil vs Additional Commissioner"
+        ruling: "Koli and Mahadeo Koli are distinct communities"
+        impact: "Requires explicit 'Mahadev' mention in all documents"
+
+  ST_BHIL_GUJARATI:
+    name: "Bhil (Gujarati)"
+    state: "Gujarat"
+    category: "ST"
+    
+    critical_documents:
+      parent_tribal_certificate:
+        weight: 3.0
+        priority: "TOP_3"
+        required: true
+        description: "Parent must have valid Bhil ST certificate"
+        chromadb_text: "Parent tribal certificate Bhil scheduled tribe Gujarat ancestry"
+        
+      birth_certificate_subcast:
+        weight: 2.5
+        priority: "TOP_3"
+        required: true
+        description: "Birth in designated Bhil tribal areas"
+        chromadb_text: "Birth certificate Bhil tribal area Gujarat designated district"
+        
+      community_integration:
+        weight: 2.0
+        priority: "TOP_3" 
+        required: true
+        description: "Evidence of Bhil community integration"
+        chromadb_text: "Community integration Bhil tribal customs traditions Gujarat"
+
+    supporting_documents:
+      traditional_occupation:
+        weight: 1.0
+        priority: "BOTTOM_3"
+        required: false
+        description: "Traditional Bhil occupations"
+        traditional_occupations: ["Agriculture", "Forest work", "Animal husbandry"]
+        chromadb_text: "Traditional occupation agriculture forest work animal husbandry Bhil"
+        
+      language_proficiency:
+        weight: 0.8
+        priority: "BOTTOM_3"
+        required: false
+        description: "Bhili or Gujarati language proficiency"
+        tribal_languages: ["Bhili", "Gujarati"]
+        chromadb_text: "Language proficiency Bhili Gujarati tribal dialect"
+        
+      cultural_practices:
+        weight: 0.5
+        priority: "BOTTOM_3"
+        required: false
+        description: "Bhil cultural and religious practices"
+        chromadb_text: "Cultural practices Bhil traditions festivals religious customs"
+
+    geographical_areas:
+      - "Dang"
+      - "Valsad"
+      - "Navsari"
+      - "Surat"
+
+  SC_MAHAR_MAHARASHTRA:
+    name: "Mahar (Scheduled Caste)"
+    state: "Maharashtra"
+    category: "SC"
+    
+    critical_documents:
+      parent_caste_certificate:
+        weight: 3.0
+        priority: "TOP_3"
+        required: true
+        description: "Parent must have valid Mahar SC certificate"
+        chromadb_text: "Parent caste certificate Mahar scheduled caste Maharashtra ancestry"
+        
+      birth_certificate_caste:
+        weight: 2.5
+        priority: "TOP_3"
+        required: true  
+        description: "Birth certificate showing Mahar caste"
+        chromadb_text: "Birth certificate Mahar caste Maharashtra district"
+        
+      historical_records:
+        weight: 2.0
+        priority: "TOP_3"
+        required: true
+        description: "Historical family records showing Mahar caste"
+        chromadb_text: "Historical records family Mahar caste traditional occupation"
+
+    supporting_documents:
+      community_residence:
+        weight: 1.0
+        priority: "BOTTOM_3"
+        required: false
+        description: "Residence in traditional Mahar community areas"
+        chromadb_text: "Community residence Mahar traditional area neighborhood"
+        
+      occupational_evidence:
+        weight: 0.8
+        priority: "BOTTOM_3"
+        required: false
+        description: "Evidence of traditional Mahar occupations"
+        traditional_occupations: ["Manual labor", "Village services", "Agriculture"]
+        chromadb_text: "Traditional occupation manual labor village services agriculture Mahar"
+        
+      social_evidence:
+        weight: 0.5
+        priority: "BOTTOM_3"
+        required: false
+        description: "Social integration in Mahar community"
+        chromadb_text: "Social integration Mahar community participation cultural identity"
+
+    geographical_areas:
+      - "Mumbai"
+      - "Pune"
+      - "Nagpur"
+      - "Nashik"
+      - "Aurangabad"
+  OBC_THAKUR_RAJASTHAN:
+    name: "Thakur (Other Backward Class)"
+    state: "Rajasthan"
+    category: "OBC"
+    notification_reference: "Govt Resolution dated 20-Sep-1993"
+    
+    critical_documents:  # TOP 3
+      parent_caste_certificate:
+        weight: 3.0
+        priority: "TOP_3"
+        required: true
+        description: "Parent must have valid OBC certificate for Thakur"
+        chromadb_text: "Parent caste certificate Thakur OBC other backward class lineage ancestry"
+        
+      birth_certificate_caste:
+        weight: 2.5
+        priority: "TOP_3" 
+        required: true
+        description: "Birth certificate must show Thakur caste"
+        chromadb_text: "Birth certificate Thakur caste OBC Rajasthan designated area"
+        
+      historical_records:
+        weight: 2.0
+        priority: "TOP_3"
+        required: true
+        description: "Historical family records showing Thakur lineage"
+        chromadb_text: "Historical records family Thakur caste traditional occupation land records"
+
+    supporting_documents:  # BOTTOM 3
+      land_records:
+        weight: 1.0
+        priority: "BOTTOM_3"
+        required: false
+        description: "Ancestral land records showing Thakur ownership"
+        chromadb_text: "Land records ancestral property Thakur family ownership"
+        
+      traditional_occupation:
+        weight: 0.8
+        priority: "BOTTOM_3"
+        required: false
+        description: "Evidence of traditional Thakur occupations"
+        traditional_occupations: ["Agriculture", "Animal husbandry", "Land management"]
+        chromadb_text: "Traditional occupation agriculture animal husbandry land management Thakur"
+        
+      community_standing:
+        weight: 0.5
+        priority: "BOTTOM_3"
+        required: false
+        description: "Evidence of community standing and social status"
+        chromadb_text: "Community standing social status Thakur traditional leadership"
+
+    geographical_areas:
+      - "Jaipur"
+      - "Jodhpur"
+      - "Udaipur"
+      - "Ajmer"
+      - "Bikaner"
+
+    exclusion_criteria:
+      - rule: "forward_caste_evidence"
+        description: "If any record shows forward caste status"
+        action: "manual_review"
+        weight_penalty: -2.0
+        
+      - rule: "recent_migration"
+        description: "If family migrated to Rajasthan recently"
+        action: "negative_evidence"
+        weight_penalty: -1.0

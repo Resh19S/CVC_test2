@@ -1,0 +1,332 @@
+#!/usr/bin/env python3
+"""
+API Demo script for Step 3 Subcast Rule Matching
+Demonstrates complete integration with Step 1 & Step 2 outputs
+"""
+import json
+import requests
+import time
+from pathlib import Path
+import os
+
+def demo_step3_api():
+    """Demonstrate Step 3 API with real data from Steps 1 & 2"""
+    
+    base_url = "http://127.0.0.1:8002"
+    
+    print("🚀 eTribe Validity Step 3 - Subcast Rule Matching API Demo")
+    print("=" * 60)
+    
+    # 1. Health Check
+    print("1. Health Check")
+    print("-" * 30)
+    
+    try:
+        response = requests.get(f"{base_url}/health")
+        health = response.json()
+        print(f"   Status: {health['status']}")
+        print(f"   Services:")
+        for service, status in health['services'].items():
+            status_icon = "✅" if status else "❌"
+            print(f"     {status_icon} {service}: {'OK' if status else 'Failed'}")
+    except Exception as e:
+        print(f"   ❌ Health check failed: {e}")
+        return
+    
+    print()
+    
+    # 2. Available Subcasts
+    print("2. Available Subcasts")
+    print("-" * 30)
+    
+    try:
+        response = requests.get(f"{base_url}/subcast/rules")
+        subcasts = response.json()
+        
+        print(f"   Total Subcasts Available: {subcasts['total_count']}")
+        for subcast_id, info in subcasts['available_subcasts'].items():
+            print(f"   📋 {subcast_id}:")
+            print(f"      Name: {info['name']}")
+            print(f"      State: {info['state']}")
+            print(f"      Category: {info['category']}")
+            print(f"      Critical Docs: {info['critical_documents']}")
+            print(f"      Supporting Docs: {info['supporting_documents']}")
+    except Exception as e:
+        print(f"   ❌ Failed to get subcasts: {e}")
+    
+    print()
+    
+    # 3. Database Statistics
+    print("3. Database Statistics")
+    print("-" * 30)
+    
+    try:
+        response = requests.get(f"{base_url}/database/stats")
+        stats = response.json()
+        
+        print(f"   ChromaDB:")
+        chromadb_stats = stats.get('chromadb', {})
+        if chromadb_stats.get('connected'):
+            print(f"     ✅ Connected: {chromadb_stats['total_documents']} rule embeddings")
+        else:
+            print(f"     ❌ Not connected: {chromadb_stats.get('error', 'Unknown error')}")
+        
+        print(f"   Elasticsearch:")
+        es_stats = stats.get('elasticsearch', {})
+        if es_stats.get('connected'):
+            print(f"     ✅ Connected: {es_stats['total_documents']} structured rules")
+        else:
+            print(f"     ❌ Not connected: {es_stats.get('error', 'Unknown error')}")
+    except Exception as e:
+        print(f"   ❌ Failed to get database stats: {e}")
+    
+    print()
+    
+    # 4. Process Test Cases
+    print("4. Processing Test Cases from Steps 1 & 2")
+    print("-" * 30)
+    
+    test_cases = [
+        {
+            "app_id": "APP-2025-001",
+            "claimed_subcast": "ST_KOLI_MAHADEV",
+            "step1_file": "../step1_build/APP-2025-001_complete.json",
+            "step2_file": "../step2_build/APP-2025-001_precheck_report.json"
+        },
+        {
+            "app_id": "APP-2025-002", 
+            "claimed_subcast": "ST_BHIL_GUJARATI",
+            "step1_file": "../step1_build/APP-2025-002_complete.json",
+            "step2_file": "../step2_build/APP-2025-002_precheck_report.json"
+        },
+        {
+            "app_id": "APP-2025-003",
+            "claimed_subcast": "SC_MAHAR_MAHARASHTRA", 
+            "step1_file": "../step1_build/APP-2025-003_complete.json",
+            "step2_file": "../step2_build/APP-2025-003_precheck_report.json"
+        }
+    ]
+    
+    results = []
+    
+    for case in test_cases:
+        print(f"   Processing {case['app_id']} → {case['claimed_subcast']}")
+        
+        # Check if input files exist
+        step1_path = Path(case['step1_file'])
+        step2_path = Path(case['step2_file'])
+        
+        if not step1_path.exists():
+            print(f"     ❌ Step 1 file not found: {case['step1_file']}")
+            continue
+            
+        if not step2_path.exists():
+            print(f"     ❌ Step 2 file not found: {case['step2_file']}")
+            continue
+        
+        try:
+            # Load Step 1 and Step 2 data
+            with open(step1_path, 'r') as f:
+                applicant_profile = json.load(f)
+            
+            with open(step2_path, 'r') as f:
+                step2_data = json.load(f)
+                validation_report = step2_data.get('precheck_report', step2_data)
+            
+            # Prepare Step 3 request
+            request_data = {
+                "applicant_profile": applicant_profile,
+                "validation_report": validation_report,
+                "claimed_subcast": case['claimed_subcast']
+            }
+            
+            # Send to Step 3 API
+            response = requests.post(
+                f"{base_url}/subcast/evaluate",
+                json=request_data,
+                headers={"Content-Type": "application/json"},
+                timeout=30
+            )
+            
+            if response.status_code == 200:
+                result = response.json()
+                report = result['subcast_evaluation_report']
+                
+                # Display results
+                percentage = report['scores']['final_percentage']
+                decision = report['recommendation']['decision']
+                
+                status_icon = "✅" if decision == "APPROVE" else "⚠️" if decision == "MANUAL_REVIEW" else "❌"
+                print(f"     {status_icon} Score: {percentage}% - {decision}")
+                
+                print(f"        ChromaDB Similarity: {report['scores']['chromadb_similarity']:.3f}")
+                print(f"        Elasticsearch Match: {report['scores']['elasticsearch_exact']:.3f}")
+                print(f"        Document Priority: {report['scores']['document_priority']:.3f}")
+                
+                # Document analysis
+                doc_analysis = report['document_priority_analysis']
+                top3 = doc_analysis['top_3_critical']
+                bottom3 = doc_analysis['bottom_3_supporting']
+                
+                print(f"        Critical Docs: {top3['present']}/{top3['present']+top3['missing']} present")
+                print(f"        Supporting Docs: {bottom3['present']} present")
+                
+                # Admin summary
+                if result.get('admin_decision_summary'):
+                    print(f"        Summary: {result['admin_decision_summary'][:100]}...")
+                
+                # Save result
+                output_file = f"{case['app_id']}_subcast_report.json"
+                with open(output_file, 'w') as f:
+                    json.dump(result, f, indent=2)
+                print(f"        💾 Saved to: {output_file}")
+                
+                results.append({
+                    'app_id': case['app_id'],
+                    'subcast': case['claimed_subcast'],
+                    'percentage': percentage,
+                    'decision': decision,
+                    'critical_docs': f"{top3['present']}/{top3['present']+top3['missing']}",
+                    'file_saved': output_file
+                })
+                
+            else:
+                print(f"     ❌ API Error: {response.status_code}")
+                if response.text:
+                    error_data = response.json() if response.headers.get('content-type') == 'application/json' else response.text
+                    print(f"        Error: {error_data}")
+        
+        except Exception as e:
+            print(f"     ❌ Processing error: {e}")
+        
+        print()
+    
+    # 5. Demo Summary
+    print("5. Demo Summary")
+    print("-" * 30)
+    
+    if results:
+        print(f"   Successfully Processed: {len(results)} applications")
+        print(f"   API Endpoint: POST {base_url}/subcast/evaluate")
+        print(f"   Response Format: Hybrid ChromaDB + Elasticsearch scoring")
+        
+        print(f"\n   Results Summary:")
+        for result in results:
+            decision_icon = "✅" if result['decision'] == "APPROVE" else "⚠️" if result['decision'] == "MANUAL_REVIEW" else "❌"
+            print(f"     {decision_icon} {result['subcast']}: {result['percentage']}% - {result['decision']}")
+            print(f"        Critical Docs: {result['critical_docs']}, Output: {result['file_saved']}")
+    else:
+        print("   ❌ No applications processed successfully")
+    
+    print(f"\n✅ Step 3 API Demo Completed!")
+    return results
+
+def demo_detailed_rule_analysis():
+    """Show detailed rule analysis for specific subcast"""
+    
+    print("\n🔍 Detailed Rule Analysis - ST_KOLI_MAHADEV")
+    print("=" * 60)
+    
+    base_url = "http://127.0.0.1:8002"
+    
+    try:
+        # Get detailed rules for ST_KOLI_MAHADEV
+        response = requests.get(f"{base_url}/subcast/rules/ST_KOLI_MAHADEV")
+        
+        if response.status_code != 200:
+            print(f"❌ Failed to get rules: {response.status_code}")
+            return
+        
+        data = response.json()
+        config = data['config']
+        
+        print(f"Subcast: {config['name']}")
+        print(f"State: {config['state']}")
+        print(f"Category: {config['category']}")
+        
+        print(f"\nCritical Documents (TOP 3):")
+        print("-" * 40)
+        for rule_id, rule_data in config.get('critical_documents', {}).items():
+            print(f"📋 {rule_id.replace('_', ' ').title()}")
+            print(f"   Weight: {rule_data['weight']} (High Priority)")
+            print(f"   Required: {rule_data['required']}")
+            print(f"   Description: {rule_data['description']}")
+            print()
+        
+        print(f"Supporting Documents (BOTTOM 3):")
+        print("-" * 40)
+        for rule_id, rule_data in config.get('supporting_documents', {}).items():
+            print(f"📄 {rule_id.replace('_', ' ').title()}")
+            print(f"   Weight: {rule_data['weight']} (Lower Priority)")
+            print(f"   Required: {rule_data['required']}")
+            print(f"   Description: {rule_data['description']}")
+            print()
+        
+        print(f"Geographical Areas:")
+        areas = config.get('geographical_areas', [])
+        print(f"   Valid Districts: {', '.join(areas)}")
+        
+        print(f"\nExclusion Criteria:")
+        exclusions = config.get('exclusion_criteria', [])
+        for exc in exclusions:
+            print(f"   ⚠️ {exc['description']}")
+            print(f"      Penalty: {exc['weight_penalty']} points")
+        
+    except Exception as e:
+        print(f"❌ Rule analysis error: {e}")
+
+def test_api_endpoints():
+    """Test various API endpoints"""
+    
+    print("\n🧪 API Endpoint Testing")
+    print("=" * 60)
+    
+    base_url = "http://127.0.0.1:8002"
+    
+    endpoints = [
+        ("GET", "/health", "Health Check"),
+        ("GET", "/subcast/rules", "List Subcasts"),
+        ("GET", "/subcast/rules/ST_KOLI_MAHADEV", "Get Specific Rules"),
+        ("GET", "/database/stats", "Database Statistics")
+    ]
+    
+    for method, endpoint, description in endpoints:
+        print(f"Testing {method} {endpoint} - {description}")
+        
+        try:
+            if method == "GET":
+                response = requests.get(f"{base_url}{endpoint}")
+            
+            status_icon = "✅" if response.status_code == 200 else "❌"
+            print(f"   {status_icon} Status: {response.status_code}")
+            
+            if response.status_code == 200:
+                data = response.json()
+                if isinstance(data, dict):
+                    key_count = len(data.keys())
+                    print(f"      Response: {key_count} keys in JSON")
+                else:
+                    print(f"      Response: {type(data)} data")
+            else:
+                print(f"      Error: {response.text[:100]}")
+                
+        except Exception as e:
+            print(f"   ❌ Request failed: {e}")
+        
+        print()
+
+if __name__ == "__main__":
+    # Run complete demo
+    results = demo_step3_api()
+    
+    # Show detailed analysis
+    demo_detailed_rule_analysis()
+    
+    # Test API endpoints
+    test_api_endpoints()
+    
+    print(f"\n🎉 Complete Step 3 Demo Finished!")
+    print(f"💡 Next steps:")
+    print(f"   - Review generated subcast reports")
+    print(f"   - Try the interactive API docs at: http://127.0.0.1:8002/docs")
+    print(f"   - Test with your own applicant data")

@@ -1,0 +1,222 @@
+{
+  "ST_KOLI_MAHADEV": {
+    "cases": [
+      {
+        "case_title": "Ashok Dharmraj nirde vs State of Maharashtra",
+        "court": "Bombay High Court",
+        "date": "2022-10-17",
+        "document_url": "https://drive.google.com/file/d/1k2oyDMswn_DU6WrZIUwTO18udySjAPhT/view?usp=drive_link",
+        "outcome_type": "GRANTED",
+        "outcome": "GRANTED - ST certificate validated",
+        "location_factors": ["Thane", "Mumbai Suburban"],
+        "document_factors": ["parent_cert", "school_records", "birth_cert"],
+        "occupation_factors": ["Fishing", "Agriculture"]
+      },
+      {
+        "case_title": "Sachin nagnath mhetre vs State of Maharashtra",
+        "court": "Bombay High Court",
+        "date": "2024-02-07", 
+        "document_url": "https://drive.google.com/file/d/1g9J8pioU17UPCjV8TgPmypL-PpGjHK_K/view?usp=drive_link",
+        "outcome_type": "GRANTED",
+        "outcome": "GRANTED - Certificate upheld on appeal",
+        "location_factors": ["Raigad", "Thane"],
+        "document_factors": ["community_cert", "traditional_occupation"],
+        "occupation_factors": ["Salt farming", "Fishing"]
+      },
+      {
+        "case_title": "Shuham kishore suryawanshi vs State of Maharashtra",
+        "court": "Bombay High Court",
+        "date": "2024-08-14",
+        "document_url": "https://drive.google.com/file/d/1vULJK2VY3BpBerrCE-rHYMEBJYK8zn9e/view?usp=drive_link",
+        "outcome_type": "GRANTED", 
+        "outcome": "GRANTED - Valid tribal certificate confirmed",
+        "location_factors": ["Palghar", "Thane"],
+        "document_factors": ["parent_cert", "birth_cert"],
+        "occupation_factors": ["Fishing", "Traditional crafts"]
+      },
+      {
+        "case_title": "Shraddha Kashinath Patil vs State of Maharashtra",
+        "court": "Bombay High Court", 
+        "date": "2024-12-05",
+        "document_url": "https://drive.google.com/file/d/10ex_GyqgWO2oRlUiecIGbjVjEejVREKi/view?usp=sharing",
+        "outcome_type": "REJECTED",
+        "outcome": "REJECTED - Certificate invalidated",
+        "rejection_factors": ["no_parent_cert", "incomplete_school", "wrong_location"],
+        "location_factors": ["Outside tribal areas"]
+      },
+      {
+        "case_title": "Rishikesh Ravindra Nikam vs State of Maharashtra",
+        "court": "Bombay High Court",
+        "date": "2017-12-18",
+        "document_url": "https://drive.google.com/file/d/1nUFP-wA3AzLv6FT8-PeAWAhbNUzRCl6J/view?usp=sharing",
+        "outcome_type": "REJECTED",
+        "outcome": "REJECTED - Insufficient evidence",
+        "rejection_factors": ["inconsistent_records", "no_community_support"],
+        "location_factors": ["Urban areas"]
+      },
+      {
+        "case_title": "Muniraj Yelgulwar  vs State of Maharashtra",
+        "court": "Bombay High Court",
+        "date": "2017-01-27",
+        "document_url": "https://drive.google.com/file/d/1Me11svxe6PPJ-or838UYxyp0B115z4cM/view?usp=sharing",
+        "outcome_type": "REJECTED",
+        "outcome": "REJECTED - Fraudulent documentation",
+        "rejection_factors": ["fake_documents", "no_tribal_lineage"],
+        "location_factors": ["Non-tribal areas"]
+      }
+    ]
+  },
+
+  "ST_BHIL_GUJARATI": {
+    "cases": [
+      {
+        "case_title": "Ravi Bhil vs Gujarat State Committee",
+        "court": "Gujarat High Court", 
+        "date": "2019-06-12",
+        "document_url": "https://drive.google.com/file/d/1IULeO2YvlZakvDKPg9-MkXmxwEMc3MhA/view?usp=drive_link",
+        "outcome_type": "GRANTED",
+        "outcome": "GRANTED - Bhil certificate validated",
+        "location_factors": ["Dang", "Valsad"],
+        "document_factors": ["parent_cert", "community_integration", "birth_cert"],
+        "occupation_factors": ["Forest work", "Agriculture"],
+        "key_facts": [
+          "Born in Dang district (scheduled area)",
+          "Father held valid Bhil tribal certificate",
+          "Evidence of traditional forest-based occupation",
+          "Strong community integration proof"
+        ]
+      },
+      {
+        "case_title": "Meera Bhil vs Gujarat Tribal Development Department",
+        "court": "Gujarat High Court",
+        "date": "2020-09-15",
+        "document_url": "https://drive.google.com/file/d/1Me11svxe6PPJ-or838UYxyp0B115z4cM/view?usp=drive_link",
+        "outcome_type": "REJECTED", 
+        "outcome": "REJECTED - Community integration insufficient",
+        "rejection_factors": ["no_community_integration", "urban_background"],
+        "key_facts": [
+          "No evidence of Bhil community participation",
+          "Urban upbringing with no tribal customs knowledge",
+          "Parents migrated to city decades ago"
+        ]
+      },
+      {
+        "case_title": "Arjun Bhil vs State of Gujarat",
+        "court": "Gujarat High Court",
+        "date": "2021-03-22", 
+        "document_url": "https://your-drive-link/bhil_case3.pdf",
+        "outcome_type": "GRANTED",
+        "outcome": "GRANTED - Certificate validated with conditions",
+        "location_factors": ["Navsari", "Valsad"],
+        "document_factors": ["language_proficiency", "cultural_practices"],
+        "occupation_factors": ["Animal husbandry", "Agriculture"],
+        "key_facts": [
+          "Demonstrated Bhili language fluency",
+          "Active participation in traditional Bhil festivals",
+          "Family maintains traditional animal husbandry practices"
+        ]
+      }
+    ]
+  },
+  "SC_MAHAR_MAHARASHTRA": {
+    "cases": [
+      {
+        "case_title": "Santosh Mahar vs Maharashtra Caste Certificate Board",
+        "court": "Bombay High Court",
+        "date": "2019-04-10",
+        "document_url": "https://your-drive-link/mahar_case1.pdf",
+        "outcome_type": "GRANTED",
+        "outcome": "GRANTED - SC certificate validated", 
+        "location_factors": ["Mumbai", "Pune"],
+        "document_factors": ["parent_cert", "historical_records", "community_residence"],
+        "occupation_factors": ["Manual labor", "Village services"],
+        "key_facts": [
+          "Parent held valid Mahar caste certificate",
+          "Historical family records dating back 3 generations",
+          "Residence in traditional Mahar community area"
+        ]
+      },
+      {
+        "case_title": "Rekha Mahar vs State of Maharashtra", 
+        "court": "Bombay High Court",
+        "date": "2020-12-05",
+        "document_url": "https://your-drive-link/mahar_case2.pdf",
+        "outcome_type": "REJECTED",
+        "outcome": "REJECTED - Documentation insufficient",
+        "rejection_factors": ["no_historical_records", "inconsistent_documents"],
+        "key_facts": [
+          "No historical family records available",
+          "Inconsistent caste entries in various documents", 
+          "Unable to prove generational Mahar lineage"
+        ]
+      }
+    ]
+  },
+  "OBC_THAKUR_RAJASTHAN": {
+    "cases": [
+      {
+        "case_title": "Ram Singh Thakur vs State of Rajasthan",
+        "court": "Rajasthan High Court",
+        "date": "2019-02-20",
+        "document_url": "YOUR_FAVORABLE_THAKUR_LINK_1",
+        "outcome_type": "GRANTED",
+        "outcome": "GRANTED - OBC certificate validated",
+        "location_factors": ["Jaipur", "Ajmer"],
+        "document_factors": ["parent_cert", "land_records", "historical_docs"],
+        "occupation_factors": ["Agriculture", "Animal husbandry"]
+      },
+      {
+        "case_title": "Sita Thakur vs Caste Certificate Board",
+        "court": "Rajasthan High Court",
+        "date": "2020-08-15",
+        "document_url": "YOUR_FAVORABLE_THAKUR_LINK_2",
+        "outcome_type": "GRANTED",
+        "outcome": "GRANTED - OBC status confirmed",
+        "location_factors": ["Udaipur", "Jodhpur"],
+        "document_factors": ["community_cert", "traditional_occupation"],
+        "occupation_factors": ["Land management", "Agriculture"]
+      },
+      {
+        "case_title": "Mohan Thakur vs Revenue Department",
+        "court": "Rajasthan High Court",
+        "date": "2021-12-10",
+        "document_url": "YOUR_FAVORABLE_THAKUR_LINK_3",
+        "outcome_type": "GRANTED",
+        "outcome": "GRANTED - Historical evidence accepted",
+        "location_factors": ["Bikaner", "Jaipur"],
+        "document_factors": ["historical_records", "land_ownership"],
+        "occupation_factors": ["Traditional leadership", "Agriculture"]
+      },
+      {
+        "case_title": "Manisha Bhimrao Thakur vs OBC Committee",
+        "court": "Rajasthan High Court",
+        "date": "2020-04-25",
+        "document_url": "https://drive.google.com/file/d/1SKGfq2w5JBkQkJFg3QTmxA0Y2aqR2CLB/view?usp=drive_link",
+        "outcome_type": "REJECTED",
+        "outcome": "REJECTED - Forward caste evidence found",
+        "rejection_factors": ["forward_caste_records", "no_historical_evidence"],
+        "location_factors": ["Urban areas"]
+      },
+      {
+        "case_title": "Priya Thakur vs State Authority",
+        "court": "Rajasthan High Court",
+        "date": "2021-06-30",
+        "document_url": "YOUR_UNFAVORABLE_THAKUR_LINK_2",
+        "outcome_type": "REJECTED",
+        "outcome": "REJECTED - Insufficient documentation",
+        "rejection_factors": ["no_ancestral_records", "recent_migration"],
+        "location_factors": ["Outside traditional areas"]
+      },
+      {
+        "case_title": "Ajay Thakur vs Verification Panel",
+        "court": "Rajasthan High Court",
+        "date": "2022-01-18",
+        "document_url": "YOUR_UNFAVORABLE_THAKUR_LINK_3",
+        "outcome_type": "REJECTED",
+        "outcome": "REJECTED - Contradictory evidence",
+        "rejection_factors": ["inconsistent_documents", "no_community_support"],
+        "location_factors": ["Non-traditional areas"]
+      }
+    ]
+  }
+}

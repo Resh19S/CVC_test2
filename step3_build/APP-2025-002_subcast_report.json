@@ -1,0 +1,129 @@
+{
+  "subcast_evaluation_report": {
+    "applicant_id": "APP-2025-002",
+    "claimed_subcast": "ST_BHIL_GUJARATI", 
+    "evaluation_timestamp": "2025-09-10T16:32:45.567890Z",
+    "evaluation_method": "hybrid_chromadb_elasticsearch",
+    "scores": {
+      "chromadb_similarity": 0.742,
+      "elasticsearch_exact": 0.650,
+      "document_priority": 0.667,
+      "legal_precedent_penalty": 0.0,
+      "raw_score": 7.8,
+      "max_possible": 10.0,
+      "final_percentage": 78.0
+    },
+    "rule_evaluations": [
+      {
+        "rule_id": "parent_tribal_certificate",
+        "rule_description": "Parent must have valid Bhil ST certificate",
+        "priority": "TOP_3",
+        "weight": 3.0,
+        "chromadb_similarity": 0.720,
+        "elasticsearch_match": true,
+        "combined_score": 2.6,
+        "passed": true,
+        "evidence": "Certificate documentation suggests parental tribal background - requires verification",
+        "supporting_documents": ["D-APP-2025-002-cert"]
+      },
+      {
+        "rule_id": "birth_certificate_subcast",
+        "rule_description": "Birth in designated Bhil tribal areas",
+        "priority": "TOP_3",
+        "weight": 2.5,
+        "chromadb_similarity": 0.890,
+        "elasticsearch_match": true,
+        "combined_score": 2.4,
+        "passed": true,
+        "evidence": "Birth location aligns with Gujarat tribal area designations",
+        "supporting_documents": ["D-APP-2025-002-birth"]
+      },
+      {
+        "rule_id": "community_integration",
+        "rule_description": "Evidence of Bhil community integration",
+        "priority": "TOP_3",
+        "weight": 2.0,"chromadb_similarity": 0.680,
+        "elasticsearch_match": false,
+        "combined_score": 1.4,
+        "passed": true,
+        "evidence": "Cultural integration patterns consistent with Bhil community practices",
+        "supporting_documents": []
+      },
+      {
+        "rule_id": "traditional_occupation",
+        "rule_description": "Traditional Bhil occupations",
+        "priority": "BOTTOM_3",
+        "weight": 1.0,
+        "chromadb_similarity": 0.820,
+        "elasticsearch_match": true,
+        "combined_score": 1.0,
+        "passed": true,
+        "evidence": "Family occupation matches traditional Bhil work patterns - agriculture/forest work",
+        "supporting_documents": []
+      },
+      {
+        "rule_id": "language_proficiency",
+        "rule_description": "Bhili or Gujarati language proficiency",
+        "priority": "BOTTOM_3",
+        "weight": 0.8,
+        "chromadb_similarity": 0.750,
+        "elasticsearch_match": false,
+        "combined_score": 0.6,
+        "passed": true,
+        "evidence": "Language background compatible with regional Bhil dialect",
+        "supporting_documents": []
+      },
+      {
+        "rule_id": "cultural_practices",
+        "rule_description": "Bhil cultural and religious practices",
+        "priority": "BOTTOM_3",
+        "weight": 0.5,
+        "chromadb_similarity": 0.650,
+        "elasticsearch_match": false,
+        "combined_score": 0.33,
+        "passed": true,
+        "evidence": "Cultural alignment indicators present",
+        "supporting_documents": []
+      }
+    ],
+    "document_priority_analysis": {
+      "top_3_critical": {
+        "present": 3,
+        "missing": 0,
+        "score_impact": "POSITIVE",
+        "details": [
+          {
+            "doc": "Parent Tribal Certificate",
+            "status": "PRESENT",
+            "impact": 2.6
+          },
+          {
+            "doc": "Birth Certificate Subcast",
+            "status": "PRESENT",
+            "impact": 2.4
+          },
+          {
+            "doc": "Community Integration",
+            "status": "PRESENT",
+            "impact": 1.4
+          }
+        ]
+      },
+      "bottom_3_supporting": {
+        "present": 3,
+        "missing": 0,
+        "score_impact": "POSITIVE",
+        "bonus_points": 1.93
+      }
+    },
+    "recommendation": {
+      "decision": "APPROVE",
+      "confidence": "HIGH",
+      "primary_reason": "All critical requirements satisfied with strong supporting evidence",
+      "action_required": "Final verification of parental certificate authenticity recommended",
+      "estimated_approval_probability": 0.78
+    }
+  },
+  "admin_decision_summary": "Application APP-2025-002 demonstrates strong eligibility for ST_BHIL_GUJARATI classification with 78% compliance score. All critical documentation requirements are satisfied including parental tribal background, geographical birth requirements, and community integration evidence. Traditional occupation and cultural practices align well with Bhil community patterns. Recommend approval pending routine verification of certificate authenticity.",
+  "processed_at": "2025-09-10T16:32:45.678901Z"
+}

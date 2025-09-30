@@ -1,0 +1,130 @@
+{
+  "subcast_evaluation_report": {
+    "applicant_id": "APP-2025-001",
+    "claimed_subcast": "ST_KOLI_MAHADEV",
+    "evaluation_timestamp": "2025-09-10T16:45:30.123456Z",
+    "evaluation_method": "hybrid_chromadb_elasticsearch",
+    "scores": {
+      "chromadb_similarity": 0.678,
+      "elasticsearch_exact": 0.450,
+      "document_priority": 0.333,
+      "legal_precedent_penalty": -0.5,
+      "raw_score": 5.8,
+      "max_possible": 10.0,
+      "final_percentage": 53.0
+    },
+    "rule_evaluations": [
+      {
+        "rule_id": "parent_tribal_certificate",
+        "rule_description": "Father or mother must have valid ST certificate for Koli Mahadev",
+        "priority": "TOP_3",
+        "weight": 3.0,
+        "chromadb_similarity": 0.245,
+        "elasticsearch_match": false,
+        "combined_score": 0.0,
+        "passed": false,
+        "evidence": "No parent tribal certificate found in documents or applicant data",
+        "supporting_documents": []
+      },
+      {
+        "rule_id": "birth_certificate_subcast",
+        "rule_description": "Birth certificate must specifically mention Koli Mahadev, not just Koli",
+        "priority": "TOP_3",
+        "weight": 2.5,
+        "chromadb_similarity": 0.847,
+        "elasticsearch_match": true,
+        "combined_score": 2.3,
+        "passed": true,
+        "evidence": "Birth certificate verified for Thane (valid geographical area)",
+        "supporting_documents": ["D-APP-2025-001-c42db50c"]
+      },
+      {
+        "rule_id": "school_record_consistency",
+        "rule_description": "School leaving certificate should show Mahadev Koli consistently",
+        "priority": "TOP_3",
+        "weight": 2.0,
+        "chromadb_similarity": 0.425,
+        "elasticsearch_match": false,
+        "combined_score": 0.0,
+        "passed": false,
+        "evidence": "No school leaving certificate or records found",
+        "supporting_documents": []
+      },
+      {
+        "rule_id": "community_acceptance",
+        "rule_description": "Community elder recommendations from tribal council",
+        "priority": "BOTTOM_3",
+        "weight": 1.0,
+        "chromadb_similarity": 0.520,
+        "elasticsearch_match": false,
+        "combined_score": 0.0,
+        "passed": false,
+        "evidence": "No community acceptance documentation found",
+        "supporting_documents": []
+      },
+      {
+        "rule_id": "traditional_occupation",
+        "rule_description": "Family engaged in traditional Koli occupations",
+        "priority": "BOTTOM_3",
+        "weight": 0.8,
+        "chromadb_similarity": 0.785,
+        "elasticsearch_match": false,
+        "combined_score": 0.63,
+        "passed": true,
+        "evidence": "Evidence found with 78.5% similarity to traditional occupation requirements",
+        "supporting_documents": []
+      },
+      {
+        "rule_id": "language_proficiency",
+        "rule_description": "Proficiency in Marathi or Koli dialect",
+        "priority": "BOTTOM_3",
+        "weight": 0.5,
+        "chromadb_similarity": 0.690,
+        "elasticsearch_match": false,
+        "combined_score": 0.35,
+        "passed": true,
+        "evidence": "Evidence found with 69.0% similarity to language requirements",
+        "supporting_documents": []
+      }
+    ],
+    "document_priority_analysis": {
+      "top_3_critical": {
+        "present": 1,
+        "missing": 2,
+        "score_impact": "HIGH_NEGATIVE",
+        "details": [
+          {
+            "doc": "Parent Tribal Certificate",
+            "status": "MISSING",
+            "impact": -3.0
+          },
+          {
+            "doc": "Birth Certificate Subcast",
+            "status": "PRESENT",
+            "impact": 2.3
+          },
+          {
+            "doc": "School Record Consistency",
+            "status": "MISSING", 
+            "impact": -2.0
+          }
+        ]
+      },
+      "bottom_3_supporting": {
+        "present": 2,
+        "missing": 1,
+        "score_impact": "POSITIVE",
+        "bonus_points": 0.98
+      }
+    },
+    "recommendation": {
+      "decision": "MANUAL_REVIEW",
+      "confidence": "MEDIUM",
+      "primary_reason": "Missing critical documents: Parent Tribal Certificate, School Record Consistency",
+      "action_required": "Request father's tribal certificate and school leaving certificate",
+      "estimated_approval_probability": 0.53
+    }
+  },
+  "admin_decision_summary": "Application APP-2025-001 scores 53% for ST_KOLI_MAHADEV eligibility, requiring manual review. Birth certificate verified for correct geographical area (Thane), and applicant shows alignment with traditional occupation patterns. However, critical parental tribal certificate and school records are missing. Legal precedent regarding Koli vs Mahadev Koli distinction requires careful verification. Recommend collecting missing documentation before final decision.",
+  "processed_at": "2025-09-10T16:45:30.234567Z"
+}

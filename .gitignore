@@ -1,0 +1,24 @@
+# Ignore all step1 related files and folders
+step1_build/
+step1_mvp.md
+step1.md
+
+# Ignore all step2 related files and folders
+step2_build/
+step2_env/
+step2_mvp.md
+step2.md
+
+# Ignore any other step1 and step2 files with wildcards
+step1*
+step2*
+
+# Environment files with secrets
+.env
+*.env
+**/.env
+.env.*
+
+# macOS system files
+__MACOSX/
+.DS_Store

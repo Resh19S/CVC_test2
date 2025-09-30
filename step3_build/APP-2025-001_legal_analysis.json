@@ -1,0 +1,42 @@
+{
+  "subcast_legal_analysis": {
+    "applicant_id": "APP-2025-001",
+    "claimed_subcast": "ST_KOLI_MAHADEV",
+    "supporting_precedents": [],
+    "contradicting_precedents": [
+      {
+        "case_title": "Ramesh Koli vs Scrutiny Committee",
+        "court": "Bombay High Court",
+        "date": "2020-07-22",
+        "document_url": "https://drive.google.com/file/d/1dHS16md7Fnix-EVhb0WWHUbjFUJaGN5H/view?usp=drive_link",
+        "relevance_score": 0.12,
+        "key_similarities": null,
+        "key_differences": [
+          "No parental tribal certificate",
+          "School records showed only 'Koli' without 'Mahadev'",
+          "Birth outside designated areas"
+        ],
+        "outcome": "REJECTED - Certificate invalidated"
+      }
+    ],
+    "legal_analysis": {
+      "current_applicant_strengths": [
+        "Consistent documentation across records"
+      ],
+      "current_applicant_weaknesses": [
+        "Missing parental certificate (common rejection reason)",
+        "School records not verified (critical requirement)",
+        "Birth location outside designated areas"
+      ],
+      "probability_assessment": "Low - contradictory precedent evidence"
+    },
+    "draft_suggestions": [
+      "Obtain parental tribal certificate documentation",
+      "Verify school records show consistent caste entry",
+      "Provide birth certificate from designated tribal area",
+      "Document traditional occupation evidence (fishing/agriculture)",
+      "Provide evidence of traditional Koli occupations in family"
+    ]
+  },
+  "processed_at": "2025-09-25T21:55:05.343750"
+}
